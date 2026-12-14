@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي حسام العماري</title>
+<style>
+body{background:#1e1b4b;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:15px}
+.box{background:#0f172a;border:2px solid #818cf8;border-radius:18px;padding:22px;width:100%;max-width:400px;text-align:center}
+input,button{width:100%;padding:14px;margin-top:12px;border-radius:12px;font-size:18px;border:none;box-sizing:border-box}
+input{background:#1e293b;color:#fff;border:2px solid #818cf8;text-align:center}
+button{background:#4f46e5;color:#fff;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.q{font-size:40px;color:#fde047;margin:15px 0;font-weight:bold;direction:ltr}
+.cert{background:#fffbeb;color:#1e293b;border:5px double #d97706}
+</style></head><body>
+
+<div id="s1" class="box">
+  <h2 style="color:#a5b4fc">✖️ تحدي حسام العماري في جدول الضرب</h2>
+  <p>أهلاً بأغلى الأصحاب! اكتب اسمك وابدأ التحدي:</p>
+  <input id="nameIn" placeholder="اكتب اسمك هنا...">
+  <button onclick="start()">ابدأ اللعب 🚀</button>
+</div>
+
+<div id="s2" class="box" style="display:none">
+  <div>البطل: <b id="pName"></b> | النقاط: <b id="sc" style="color:#4ade80">0</b>/10</div>
+  <div class="q" id="qTxt"></div>
+  <div class="grid" id="opts"></div>
+  <p id="msg" style="color:#fde047;margin-top:15px"></p>
+</div>
+
+<div id="s3" class="box cert" style="display:none">
+  <h2 style="color:#b45309">🏆 شهادة شكر وتقدير 🏆</h2>
+  <p>يشكر أخوكم <b>حسام العماري</b> الصديق الغالي:</p>
+  <h1 id="cName" style="color:#312e81"></h1>
+  <p id="cMsg"></p>
+  <p style="color:#b45309;font-weight:bold">التوقيع: حسام العماري ❤️ | الدرجة: <span id="cSc"></span>/10</p>
+  <button onclick="location.reload()">العب مرة أخرى 🔄</button>
+</div>
+
+<script>
+let n="",s=0,q=0,ans=0;
+function start(){
+  n=document.getElementById("nameIn").value.trim();
+  if(!n)return alert("اكتب اسمك أولاً!");
+  document.getElementById("pName").textContent=n;
+  document.getElementById("s1").style.display="none";
+  document.getElementById("s2").style.display="block";
+  next();
+}
+function next(){
+  if(q>=10){
+    document.getElementById("s2").style.display="none";
+    document.getElementById("s3").style.display="block";
+    document.getElementById("cName").textContent=n;
+    document.getElementById("cSc").textContent=s;
+    document.getElementById("cMsg").textContent=`شكراً لك من القلب يا ${n} على مشاركتك الرائعة وصداقتك الغالية، وجودك يسعدني دائماً!`;
+    return;
+  }
+  q++;
+  let a=Math.floor(Math.random()*9)+2,b=Math.floor(Math.random()*9)+2;
+  ans=a*b;
+  document.getElementById("qTxt").textContent=`${a} × ${b} = ?`;
+  let arr=[ans];
+  while(arr.length<4){let w=ans+(Math.floor(Math.random()*11)-5);if(w>0&&!arr.includes(w))arr.push(w);}
+  arr.sort(()=>Math.random()-0.5);
+  let box=document.getElementById("opts");box.innerHTML="";
+  arr.forEach(x=>{
+    let btn=document.createElement("button");btn.textContent=x;
+    btn.onclick=()=>{
+      if(x===ans){s++;document.getElementById("sc").textContent=s;document.getElementById("msg").textContent="كفو يا بطل! إجابة صحيحة 👏";}
+      else{document.getElementById("msg").textContent=`حاول مرة ثانية! الصحيح: ${ans}`;}
+      setTimeout(next,900);
+    };
+    box.appendChild(btn);
+  });
+}
+</script></body></html>
